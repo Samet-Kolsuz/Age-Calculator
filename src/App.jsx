@@ -40,6 +40,7 @@ const App = () => {
       birthDate > today
 
     if (gecersizTarih) {
+
       setResult({ years: '--', months: '--', days: '--' })
       return
     }
@@ -78,6 +79,9 @@ const App = () => {
             value={calculator.day}
             onChange={handleChange}
             placeholder='DD'
+            {...((calculator.day < 1 || calculator.day > 31) && {
+              style: { borderColor: 'red' },
+            })}
           />
         </div>
         <div>
@@ -89,6 +93,9 @@ const App = () => {
             value={calculator.month}
             onChange={handleChange}
             placeholder='MM'
+            {...((calculator.month < 1 || calculator.month > 12) && {
+              style: { borderColor: 'red' },
+            })}
           />
         </div>
         <div>
@@ -100,6 +107,9 @@ const App = () => {
             value={calculator.year}
             onChange={handleChange}
             placeholder='YYYY'
+            {...((calculator.year < 1 || calculator.year > new Date().getFullYear()) && {
+              style: { borderColor: 'red' },
+            })}
           />
         </div>
       </div>
